@@ -107,14 +107,14 @@
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="deletions"><span>deletions</span><a href="#deletions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">deletions</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Map</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol"> = ...</span></div>
-<div class="tsd-comment tsd-typography"><p>user id → erase date, while the account is pending deletion (<a href="http://SPEC.md">SPEC.md</a> §23)</p>
+<div class="tsd-comment tsd-typography"><p>user id → erase date, while the account is pending deletion (SPEC §23)</p>
 </div><aside class="tsd-sources">
 <ul>
 <li>Defined in testing/auth-server.ts:69</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="emailcodes"><span>email<wbr/>Codes</span><a href="#emailcodes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">emailCodes</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Map</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">code</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">email</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol"> = ...</span></div>
-<div class="tsd-comment tsd-typography"><p>user id → the pending email change and its mailed code (<a href="http://SPEC.md">SPEC.md</a> §16)</p>
+<div class="tsd-comment tsd-typography"><p>user id → the pending email change and its mailed code (SPEC §16)</p>
 </div><aside class="tsd-sources">
 <ul>
 <li>Defined in testing/auth-server.ts:60</li></ul></aside></section>
@@ -143,7 +143,7 @@
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="plans"><span>plans</span><a href="#plans" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">plans</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Map</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <a href="../interfaces/_openvireo_sdk.Plan.html" class="tsd-signature-type tsd-kind-interface">Plan</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol"> = ...</span></div>
-<div class="tsd-comment tsd-typography"><p>user id → their personal plan in GET /me and the deletion preview's subscription (<a href="http://SPEC.md">SPEC.md</a> §19); none = free</p>
+<div class="tsd-comment tsd-typography"><p>user id → their personal plan in GET /me and the deletion preview's subscription (SPEC §19); none = free</p>
 </div><aside class="tsd-sources">
 <ul>
 <li>Defined in testing/auth-server.ts:73</li></ul></aside></section>
@@ -155,7 +155,7 @@
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="recoveries"><span>recoveries</span><a href="#recoveries" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">recoveries</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Map</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <a href="../interfaces/_openvireo_sdk_testing.FakeRecovery.html" class="tsd-signature-type tsd-kind-interface">FakeRecovery</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol"> = ...</span></div>
-<div class="tsd-comment tsd-typography"><p>ov_rc_ token → approved reset; see <code>approveReset</code> (<a href="http://SPEC.md">SPEC.md</a> §18)</p>
+<div class="tsd-comment tsd-typography"><p>ov_rc_ token → approved reset; see <code>approveReset</code> (SPEC §18)</p>
 </div><aside class="tsd-sources">
 <ul>
 <li>Defined in testing/auth-server.ts:62</li></ul></aside></section>
@@ -177,7 +177,7 @@
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="shares"><span>shares</span><a href="#shares" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">shares</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Map</span><span class="tsd-signature-symbol">&lt;</span><br/>    <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">{</span><br/>        <span class="tsd-kind-property">authHash</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><br/>        <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">created_at</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">ct</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">ended</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">expires_at</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">failed</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">kdf</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">max_opens</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">opened_at</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">opens</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">owner</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">ref</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">vault_id</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol"> = ...</span></div>
-<div class="tsd-comment tsd-typography"><p>share links by id (<a href="http://SPEC.md">SPEC.md</a> §22)</p>
+<div class="tsd-comment tsd-typography"><p>share links by id (SPEC §22)</p>
 </div><aside class="tsd-sources">
 <ul>
 <li>Defined in testing/auth-server.ts:78</li></ul></aside></section>
@@ -189,7 +189,7 @@
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="totp"><span>totp</span><a href="#totp" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">totp</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Map</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol"> = ...</span></div>
-<div class="tsd-comment tsd-typography"><p>email → TOTP code; those users get an MFA challenge (<a href="http://SPEC.md">SPEC.md</a> §8)</p>
+<div class="tsd-comment tsd-typography"><p>email → TOTP code; those users get an MFA challenge (SPEC §8)</p>
 </div><aside class="tsd-sources">
 <ul>
 <li>Defined in testing/auth-server.ts:57</li></ul></aside></section>

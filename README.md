@@ -15,6 +15,7 @@ here. Edit the docs there, not here.
 | `/sdk/api/` | TypeDoc, built from `openvireo-sdk` |
 | `/api/`, `/self-hosting/` | [`openvireo-sync-server/docs`](https://github.com/openvireo/openvireo-sync-server/tree/develop/docs) and its `openapi.yaml` |
 | `/bindings/` | [`openvireo-core/docs/bindings`](https://github.com/openvireo/openvireo-core/tree/develop/docs/bindings) |
+| `/protocol/` | `PROTOCOL.md`, `OPEN-QUESTIONS.md` and `vectors/` of the private [`OpenVireo/protocol`](https://github.com/OpenVireo/protocol) repo, by `npm run sync:protocol` |
 
 Written here: the home page (`src/pages/index.astro`), `/guides/` (`src/content/docs/guides/`, cards from
 `src/data/guides.ts`) and the theme (`src/styles/theme.css`, `src/components/`).
@@ -77,6 +78,14 @@ with `--<repo>-ref develop` if the held text is wrong today).
 It replaces `src/content/docs/{sdk,cli,api,self-hosting,bindings}` and `changelog/{core,sdk,sync-server}.md`,
 `public/api/openapi.yaml` and `public/sdk/api/`, and writes `data/redirects.json` (the old
 `openvireo.com/docs/...` URLs and where they live now) and `data/releases.json`. Commit the result.
+
+The protocol has its own script, since its repo has no releases yet. It reads `../openvireo-protocol` (or
+`OPENVIREO_PROTOCOL_SRC`) at `main` (or `--ref`), and replaces `src/content/docs/protocol/` and
+`public/protocol/vectors/`:
+
+```sh
+npm run sync:protocol
+```
 
 ## API references
 

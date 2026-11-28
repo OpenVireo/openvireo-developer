@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "sync": "node scripts/sync-docs.mjs",
+    "sync:protocol": "node scripts/sync-protocol.mjs",
     "apidocs": "node scripts/apidocs/all.mjs",
     "apidocs:rust": "node scripts/apidocs/rust.mjs",
     "apidocs:jvm": "node scripts/apidocs/jvm.mjs",

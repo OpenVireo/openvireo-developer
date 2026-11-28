@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+// Publish the OpenVireo protocol specification (the OpenVireo/protocol repo) as /protocol/.
+//
+//   npm run sync:protocol                 # the protocol repo at main
+//   npm run sync:protocol -- --ref <ref>  # at a tag, branch or commit
+//
+// The checkout defaults to ../openvireo-protocol; OPENVIREO_PROTOCOL_SRC overrides it. Files are read from
+// the ref with git, so the working tree is left alone. It writes:
+//
+// - src/content/docs/protocol/index.md from PROTOCOL.md (its h1 becomes the title, and its hand-written
+//   contents list is dropped, since Starlight builds one);
+// - src/content/docs/protocol/open-questions.md from OPEN-QUESTIONS.md;
+// - public/protocol/vectors/, the test vectors, fixture vault and OpenAPI documents the spec links to, so
+//   readers can download them from this site.
+//
+// The protocol repository is private, so links into it become links to these copies. Both output
+// directories are replaced wholesale: edit the specification in its own repository.
+
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, posix, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const src = resolve(process.env.OPENVIREO_PROTOCOL_SRC ?? join(root, '..', 'openvireo-protocol'));
+const contentDir = join(root, 'src', 'content', 'docs', 'protocol');
+const vectorsDir = join(root, 'public', 'protocol', 'vectors');
+
+let ref = 'main';
+const args = process.argv.slice(2);
+for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--ref') ref = args[++i];
+    else if (args[i] === '-h' || args[i] === '--help') {
+        console.log('Usage: npm run sync:protocol -- [--ref <ref>]');
+        process.exit(0);
+    } else {
+        console.error(`unknown argument ${args[i]}`);
+        process.exit(1);
+    }
+}
+
+const git = (...a) => execFileSync('git', ['-C', src, ...a], { encoding: 'buffer', maxBuffer: 64 << 20 });
+let commit;
+try {
+    commit = git('rev-parse', '--short', `${ref}^{commit}`).toString().trim();
+} catch {
+    console.error(`can't read ${ref} in ${src}; clone OpenVireo/protocol there or set OPENVIREO_PROTOCOL_SRC`);
+    process.exit(1);
+}
+const show = (file) => git('show', `${commit}:${file}`);
+const text = (file) => show(file).toString('utf8');
+
+// Pages: source file -> page under /protocol/
+const pages = {
+    'PROTOCOL.md': { slug: 'protocol', order: 0, label: 'Specification', description: 'The OpenVireo protocol (ov v1): keys, envelopes, OPAQUE sign-in, tokens, vault sync, sharing, share links, recovery and deletion.' },
+    'OPEN-QUESTIONS.md': { slug: 'protocol/open-questions', order: 10, label: 'Open questions', description: 'What is still undecided in the draft protocol, and the gaps it does not cover yet.' },
+};
+
+const labels = { 'PROTOCOL.md': 'the specification', 'OPEN-QUESTIONS.md': 'Open questions' };
+
+/** A link in a protocol file, pointed at this site. */
+function linkTarget(target) {
+    if (/^[a-z]+:/i.test(target) || target.startsWith('#') || target.startsWith('/')) return target;
+    const [path, anchor] = target.split('#');
+    const hash = anchor ? `#${anchor}` : '';
+    const clean = posix.normalize(path);
+    if (clean === 'PROTOCOL.md') return `/protocol/${hash}`;
+    if (clean === 'OPEN-QUESTIONS.md') return `/protocol/open-questions/${hash}`;
+    if (clean.startsWith('vectors/')) return `/protocol/${clean}${hash}`;
+    return null; // not published (README.md, SPEC-MAP.md): drop the link, keep the text
+}
+
+function convert(markdown) {
+    const lines = markdown.split('\n');
+    const out = [];
+    let title = null;
+    let fence = false;
+    let skipping = false;
+    for (const line of lines) {
+        if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+        if (!fence && title === null && /^# /.test(line)) {
+            title = line.slice(2).trim();
+            continue;
+        }
+        // The hand-written contents list: from "## Contents" to the next horizontal rule
+        if (!fence && /^## Contents\s*$/.test(line)) {
+            skipping = true;
+            continue;
+        }
+        if (skipping) {
+            if (/^---\s*$/.test(line)) skipping = false;
+            continue;
+        }
+        if (fence) {
+            out.push(line);
+            continue;
+        }
+        // Rewrite links (labels may hold inline code); a filename label becomes the page's name
+        out.push(
+            line.replace(/\[((?:[^\]`]|`[^`]*`)+)\]\(([^)\s]+)\)/g, (m, label, target) => {
+                const to = linkTarget(target);
+                if (to === null) return label;
+                return `[${labels[label] ?? label}](${to})`;
+            }),
+        );
+    }
+    return { title, body: out.join('\n').replace(/^\n+/, '').replace(/\n+$/, '') };
+}
+
+rmSync(contentDir, { recursive: true, force: true });
+mkdirSync(contentDir, { recursive: true });
+const generated = `<!-- Generated by scripts/sync-protocol.mjs from OpenVireo/protocol ${ref}@${commit}; do not edit by hand. -->`;
+for (const [file, page] of Object.entries(pages)) {
+    const { title, body } = convert(text(file));
+    if (!title) throw new Error(`${file} has no h1`);
+    const front = [
+        '---',
+        `title: ${JSON.stringify(title)}`,
+        `slug: ${page.slug}`,
+        `description: ${JSON.stringify(page.description)}`,
+        'editUrl: false',
+        'sidebar:',
+        `  label: ${JSON.stringify(page.label)}`,
+        `  order: ${page.order}`,
+        '---',
+    ].join('\n');
+    const out = page.slug === 'protocol' ? 'index.md' : `${posix.basename(page.slug)}.md`;
+    writeFileSync(join(contentDir, out), `${front}\n${generated}\n\n${body}\n`);
+}
+
+rmSync(vectorsDir, { recursive: true, force: true });
+const vectorFiles = git('ls-tree', '-r', '--name-only', commit, '--', 'vectors').toString().split('\n').filter(Boolean);
+for (const file of vectorFiles) {
+    const dest = join(root, 'public', 'protocol', file);
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, show(file));
+}
+
+console.log(`Protocol: ${Object.keys(pages).length} pages and ${vectorFiles.length} vector files from OpenVireo/protocol ${ref}@${commit}`);

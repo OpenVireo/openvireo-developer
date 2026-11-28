@@ -9,6 +9,7 @@ export const sections = [
 	{ label: 'API', href: '/api/', group: 'API' },
 	{ label: 'Self-hosting', href: '/self-hosting/', group: 'Self-hosting' },
 	{ label: 'Bindings', href: '/bindings/', group: 'Bindings' },
+	{ label: 'Protocol', href: '/protocol/', group: 'Protocol' },
 	{ label: 'Reference', href: '/reference/', group: 'Reference' },
 	{ label: 'Changelog', href: '/changelog/', group: 'Changelog', inHeader: false },
 ] as const;

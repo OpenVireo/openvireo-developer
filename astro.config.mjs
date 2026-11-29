@@ -16,7 +16,20 @@ export default defineConfig({
 			description: 'Docs for the OpenVireo SDK, the ov CLI, the sync server API, the Rust core bindings and the protocol.',
 			logo: { src: './src/assets/logo.svg', alt: 'OpenVireo' },
 			favicon: '/favicon.svg',
-			head: [{ tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } }],
+			head: [
+				{ tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
+				// Self-hosted, cookieless Umami (see openvireo.com/privacy/). data-domains keeps local builds out of the stats.
+				{
+					tag: 'script',
+					attrs: {
+						defer: true,
+						src: 'https://stats.openvireo.com/script.js',
+						'data-website-id': 'b98cce7b-4cbd-4365-8f36-61753c247973',
+						'data-domains': 'developer.openvireo.com',
+						'data-do-not-track': 'true',
+					},
+				},
+			],
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/openvireo' }],
 			customCss: [
 				'@fontsource-variable/inter',

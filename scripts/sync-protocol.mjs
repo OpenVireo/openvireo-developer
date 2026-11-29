@@ -9,7 +9,6 @@
 //
 // - src/content/docs/protocol/index.md from PROTOCOL.md (its h1 becomes the title, and its hand-written
 //   contents list is dropped, since Starlight builds one);
-// - src/content/docs/protocol/open-questions.md from OPEN-QUESTIONS.md;
 // - public/protocol/vectors/, the test vectors, fixture vault and OpenAPI documents the spec links to, so
 //   readers can download them from this site.
 //
@@ -53,10 +52,9 @@ const text = (file) => show(file).toString('utf8');
 // Pages: source file -> page under /protocol/
 const pages = {
     'PROTOCOL.md': { slug: 'protocol', order: 0, label: 'Specification', description: 'The OpenVireo protocol (ov v1): keys, envelopes, OPAQUE sign-in, tokens, vault sync, sharing, share links, recovery and deletion.' },
-    'OPEN-QUESTIONS.md': { slug: 'protocol/open-questions', order: 10, label: 'Open questions', description: 'What is still undecided in the draft protocol, and the gaps it does not cover yet.' },
 };
 
-const labels = { 'PROTOCOL.md': 'the specification', 'OPEN-QUESTIONS.md': 'Open questions' };
+const labels = { 'PROTOCOL.md': 'the specification' };
 
 /** A link in a protocol file, pointed at this site. */
 function linkTarget(target) {
@@ -65,7 +63,6 @@ function linkTarget(target) {
     const hash = anchor ? `#${anchor}` : '';
     const clean = posix.normalize(path);
     if (clean === 'PROTOCOL.md') return `/protocol/${hash}`;
-    if (clean === 'OPEN-QUESTIONS.md') return `/protocol/open-questions/${hash}`;
     if (clean.startsWith('vectors/')) return `/protocol/${clean}${hash}`;
     return null; // not published (README.md, SPEC-MAP.md): drop the link, keep the text
 }

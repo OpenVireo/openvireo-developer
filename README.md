@@ -15,7 +15,7 @@ here. Edit the docs there, not here.
 | `/sdk/api/` | TypeDoc, built from `openvireo-sdk` |
 | `/api/`, `/self-hosting/` | [`openvireo-sync-server/docs`](https://github.com/openvireo/openvireo-sync-server/tree/develop/docs) and its `openapi.yaml` |
 | `/bindings/` | [`openvireo-core/docs/bindings`](https://github.com/openvireo/openvireo-core/tree/develop/docs/bindings) |
-| `/protocol/` | `PROTOCOL.md`, `OPEN-QUESTIONS.md` and `vectors/` of the private [`OpenVireo/protocol`](https://github.com/OpenVireo/protocol) repo, by `npm run sync:protocol` |
+| `/protocol/` | `PROTOCOL.md` and `vectors/` of the private [`OpenVireo/protocol`](https://github.com/OpenVireo/protocol) repo, by `npm run sync:protocol` |
 
 Written here: the home page (`src/pages/index.astro`), `/guides/` (`src/content/docs/guides/`, cards from
 `src/data/guides.ts`) and the theme (`src/styles/theme.css`, `src/components/`).

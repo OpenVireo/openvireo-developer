@@ -240,7 +240,7 @@ limited to a few vaults.
 - [Merge behaviour](/sdk/reference/merge-behaviour/): how concurrent edits are combined
 - [Lower-level APIs](/sdk/reference/lower-level/): the sync loop, HTTP clients, vaults and KDBX, Argon2, the core modules
 - [Migrating to 1.0](/sdk/reference/migrating-to-1.0/): from 0.x (kdbxweb) to the core's handles
-- [API reference](https://developer.openvireo.com/sdk/api/): every export, generated from the source
+- [API reference](https://developer.openvireo.com/sdk/api/) with every export, generated from the source
   (`npm run docs:api` builds it locally)
 
 ## Subpath imports

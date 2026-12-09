@@ -1,6 +1,6 @@
 # OpenVireo Developer
 
-The source of [developer.openvireo.com](https://developer.openvireo.com): docs for building on OpenVireo with the
+This is the source of [developer.openvireo.com](https://developer.openvireo.com/) and its docs for building on OpenVireo with the
 TypeScript SDK, the `ov` CLI, the sync server HTTP API and the Rust core bindings. Built with
 [Astro](https://astro.build) and [Starlight](https://starlight.astro.build).
 

@@ -23,7 +23,7 @@ An OpenVireo account uses two servers:
   [sync server docs](/self-hosting/).
 
 `Account.connect({ issuer })` finds both through the issuer's discovery document,
-`/.well-known/openvireo-configuration` ([§7](https://developer.openvireo.com/protocol/#7-discovery)).
+`/.well-known/openvireo-configuration` ([§7](https://developer.openvireo.com/protocol/#7-discovery) in the protocol).
 
 Without an account, a [self-hosted sync server](/sdk/guides/self-hosted-sync/) works on its own, with a token
 per device and the database's own password.
@@ -32,20 +32,20 @@ per device and the database's own password.
 
 Signing in takes two secrets:
 
-- The **master password**, which the user remembers. It goes through **OPAQUE** ([§8.2](https://developer.openvireo.com/protocol/#82-opaque)), a password protocol
+- The **master password**, which the user remembers. It goes through **OPAQUE** ([§8.2](https://developer.openvireo.com/protocol/#82-opaque) in the protocol), a password protocol
   in which the account server never learns the password, not even at sign-up.
 - The **Secret Key**, 128 random bits made on the device at sign-up and shown as
-  `K1-XXXXXX-XXXXX-XXXXX-XXXXX-XXXXX` ([§5.1](https://developer.openvireo.com/protocol/#51-secret-key)). The server never sees it. Users keep it in their **Emergency
+  `K1-XXXXXX-XXXXX-XXXXX-XXXXX-XXXXX` ([§5.1](https://developer.openvireo.com/protocol/#51-secret-key) in the protocol). The server never sees it. Users keep it in their **Emergency
   Kit**, and each **trusted device** keeps a copy, so they only type it once per device.
 
 Together they make the **Account Unlock Key** (AUK): Argon2id over the password, then HKDF with the Secret
-Key ([§5.2](https://developer.openvireo.com/protocol/#52-account-unlock-key-auk)). A copy of the server's database can't decrypt anything without each user's Secret Key.
+Key ([§5.2](https://developer.openvireo.com/protocol/#52-account-unlock-key-auk) in the protocol). A copy of the server's database can't decrypt anything without each user's Secret Key.
 
 ## Keysets
 
 Every **principal** (a user, `user:<uuid>`, or a service account, `sa:<uuid>`) has a **keyset**: an X25519
-key pair for encryption and an Ed25519 key pair for signing ([§5.3](https://developer.openvireo.com/protocol/#53-keysets-and-public-keys)). The private half is stored on the account
-server **wrapped** (encrypted, [§6.2](https://developer.openvireo.com/protocol/#62-wrap-symmetric)) with the AUK, and decrypted only on the device, in memory, while the
+key pair for encryption and an Ed25519 key pair for signing ([§5.3](https://developer.openvireo.com/protocol/#53-keysets-and-public-keys) in the protocol). The private half is stored on the account
+server **wrapped** (encrypted, [§6.2](https://developer.openvireo.com/protocol/#62-wrap-symmetric) in the protocol) with the AUK, and decrypted only on the device, in memory, while the
 account is unlocked.
 
 The public half is signed. Before sealing anything to someone, the SDK checks that signature, and the
@@ -54,7 +54,7 @@ share dialog shows their **fingerprint** so people can compare it out of band.
 ## Vaults
 
 A **vault** is one KDBX 4 file on the sync server, opened with a random 32-byte **vault key** instead of
-a password ([§9.1](https://developer.openvireo.com/protocol/#91-vault-keys-and-metadata)). The key is **sealed** ([§6.3](https://developer.openvireo.com/protocol/#63-seal-public-key)) to the public key of everyone who may open the vault, and the
+a password ([§9.1](https://developer.openvireo.com/protocol/#91-vault-keys-and-metadata) in the protocol). The key is **sealed** ([§6.3](https://developer.openvireo.com/protocol/#63-seal-public-key) in the protocol) to the public key of everyone who may open the vault, and the
 account server stores those sealed copies. Vault names are encrypted with the vault key too, so the account
 server doesn't learn them.
 
@@ -67,7 +67,7 @@ Each grant has a **role**:
 | `manage` | also share it, revoke access, rotate its key, rename and delete it |
 
 Removing someone from a vault **rotates** its key: a new key is sealed to everyone who stays, and the file is
-re-encrypted with it ([§9.7](https://developer.openvireo.com/protocol/#97-key-versions-and-rotation)). Old copies the removed person downloaded still open with the old key, so rotate
+re-encrypted with it ([§9.7](https://developer.openvireo.com/protocol/#97-key-versions-and-rotation) in the protocol). Old copies the removed person downloaded still open with the old key, so rotate
 the secrets inside too if that matters.
 
 ## Organisations
@@ -75,18 +75,18 @@ the secrets inside too if that matters.
 An **organisation** owns shared vaults and service accounts. Members are `owner`, `admin` or `member`. Owners
 and admins get `manage` on every org vault; members get the vaults an admin picks. A new member is first
 **invited** (by email), then **accepts**, then an admin **confirms** them, which is when vault keys are sealed
-to their public key ([§10.2](https://developer.openvireo.com/protocol/#102-organizations-and-invitations)).
+to their public key ([§10.2](https://developer.openvireo.com/protocol/#102-organizations-and-invitations) in the protocol).
 
 ## Service accounts
 
 A **service account** is a principal for automation, created inside an organisation with grants on some of
 its vaults. Its token, `ov_sa_…`, holds what it needs to decrypt its own keyset, so it works without a
-password or Secret Key ([§8.6](https://developer.openvireo.com/protocol/#86-service-accounts)). Tokens can expire and be revoked, and an org can have several per service account.
+password or Secret Key ([§8.6](https://developer.openvireo.com/protocol/#86-service-accounts) in the protocol). Tokens can expire and be revoked, and an org can have several per service account.
 See [Service accounts](/sdk/guides/service-accounts/).
 
 ## Secret references
 
-An `ov://` reference names one field in a vault ([§13](https://developer.openvireo.com/protocol/#13-secret-references)):
+An `ov://` reference names one field in a vault ([§13](https://developer.openvireo.com/protocol/#13-secret-references) in the protocol):
 
 ```text
 ov://<vault>/[<group>/…]<entry>/<field>

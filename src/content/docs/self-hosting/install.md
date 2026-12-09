@@ -23,8 +23,8 @@ Each archive has a directory `openvireo-sync-server-VERSION` with the binary, th
 docs. `SHA256SUMS` on the release lists their checksums, and `SHA256SUMS.asc` is its signature with the OpenVireo
 release key, the same one as the desktop app's releases: fingerprint
 `FE27 78BF 0747 05E0 994B BAF9 FEBA 3556 2DE1 04CB`. Import it once, then `gpg --verify SHA256SUMS.asc SHA256SUMS`
-must say "Good signature" with that primary key fingerprint (see
-[Verifying Signatures](https://openvireo.com/verifying-signatures)):
+must say "Good signature" with that primary key fingerprint. See
+[Verifying Signatures](https://openvireo.com/verifying-signatures/) for the details. In short:
 
 ```sh
 curl -sSL https://openvireo.com/openvireo-release.asc | gpg --import

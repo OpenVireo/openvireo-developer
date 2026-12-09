@@ -1,7 +1,14 @@
 ---
 title: SDK changelog
 slug: changelog/sdk
-description: What changed in each OpenVireo SDK release.
+description: Every release of @openvireo/sdk, the TypeScript SDK for the OpenVireo password manager, with the ov CLI and GitHub Action changes in each version.
+head:
+  - tag: title
+    content: "OpenVireo SDK Changelog: @openvireo/sdk Releases"
+  - tag: meta
+    attrs:
+      property: og:title
+      content: "OpenVireo SDK Changelog: @openvireo/sdk Releases"
 editUrl: https://github.com/openvireo/openvireo-sdk/edit/develop/CHANGELOG.md
 sidebar:
   order: 20

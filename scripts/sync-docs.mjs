@@ -349,6 +349,27 @@ function apiReference(spec) {
 // Build ----------------------------------------------------------------------------------------
 
 const changelogNames = { core: 'Core', sdk: 'SDK', 'sync-server': 'Sync server' };
+// The search snippet of each changelog page: a <title> (≲60 chars; the visible h1 stays "<Name> changelog")
+// and a meta description (~150 chars) that say what the page holds in the words people search for
+const changelogSeo = {
+    core: {
+        title: 'OpenVireo Core Changelog: Rust Core and Bindings',
+        description: 'Every release of openvireo-core: the Rust vault engine, the ov CLI and its Swift, Kotlin, Java, Python and C++ bindings, with new APIs and fixes.',
+    },
+    sdk: {
+        title: 'OpenVireo SDK Changelog: @openvireo/sdk Releases',
+        description: 'Every release of @openvireo/sdk, the TypeScript SDK for the OpenVireo password manager, with the ov CLI and GitHub Action changes in each version.',
+    },
+    'sync-server': {
+        title: 'OpenVireo Sync Server Changelog: Self-Hosted Releases',
+        description: 'Every release of the OpenVireo sync server, the self-hosted backend for password manager vaults: new HTTP API routes, fixes and upgrade notes.',
+    },
+};
+/** Frontmatter `head` entries that set the page's <title> and og:title without changing its h1. */
+const seoTitle = (title) => [
+    { tag: 'title', content: title },
+    { tag: 'meta', attrs: { property: 'og:title', content: title } },
+];
 const isDocsPath = (file) => file.endsWith('.md') || file.startsWith('docs/');
 const releaseTagIn = (git, commit) =>
     git('tag', '--list', 'v*', '--sort=-v:refname', ...(commit ? ['--merged', commit] : [])).split('\n').find((t) => /^v\d+\.\d+\.\d+$/.test(t));
@@ -506,7 +527,8 @@ for (const [name, { source, repo, git, ref, commit, dir, files, read, version, p
         const fields = {
             title: `${changelogNames[name]} changelog`,
             slug: `changelog/${name}`,
-            description: `What changed in each ${source.product} release.`,
+            description: changelogSeo[name].description,
+            head: seoTitle(changelogSeo[name].title),
             editUrl: `https://github.com/openvireo/${source.repo}/edit/develop/CHANGELOG.md`,
             sidebar: { order: { core: 10, sdk: 20, 'sync-server': 30 }[name], label: changelogNames[name] },
         };

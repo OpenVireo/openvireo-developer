@@ -1,6 +1,13 @@
 ---
 title: Runnable examples
-description: The code from every guide as programs you can clone and run, in each language. One repo per language.
+description: "Runnable OpenVireo SDK examples in TypeScript, Rust, Python, Kotlin, Java, Swift, C++ and the ov CLI: sign in, open a vault, sync and share secrets."
+head:
+  - tag: title
+    content: "OpenVireo SDK Examples in Rust, Swift, Python and More"
+  - tag: meta
+    attrs:
+      property: og:title
+      content: "OpenVireo SDK Examples in Rust, Swift, Python and More"
 sidebar:
   label: Runnable examples
 ---

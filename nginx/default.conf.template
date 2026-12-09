@@ -1,4 +1,12 @@
 # The nginx image runs envsubst on this at start (/etc/nginx/templates), filling in ${HSTS}.
+# Generated API reference (TypeDoc, rustdoc, Dokka, javadoc, DocC, pdoc, Doxygen; scripts/apidocs/) is
+# indexed only for unrelated generic queries, so keep it out of search results. follow lets links on it
+# still count. robots.txt must not block these paths, or crawlers would never see the header.
+map $uri $robots_tag {
+  default "";
+  "~^/(sdk/api|reference/(rust|kotlin|java|swift|python|cpp))/" "noindex, follow";
+}
+
 server {
   listen 8080;
   root /usr/share/nginx/html;
@@ -45,4 +53,6 @@ server {
   add_header X-Content-Type-Options "nosniff" always;
   add_header Referrer-Policy "strict-origin-when-cross-origin" always;
   add_header Content-Security-Policy "frame-ancestors 'none'" always;
+  # Empty (no header) outside the generated reference; see the map above
+  add_header X-Robots-Tag $robots_tag always;
 }

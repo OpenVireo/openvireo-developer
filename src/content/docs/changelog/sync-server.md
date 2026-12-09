@@ -1,7 +1,14 @@
 ---
 title: Sync server changelog
 slug: changelog/sync-server
-description: What changed in each OpenVireo Sync Server release.
+description: "Every release of the OpenVireo sync server, the self-hosted backend for password manager vaults: new HTTP API routes, fixes and upgrade notes."
+head:
+  - tag: title
+    content: "OpenVireo Sync Server Changelog: Self-Hosted Releases"
+  - tag: meta
+    attrs:
+      property: og:title
+      content: "OpenVireo Sync Server Changelog: Self-Hosted Releases"
 editUrl: https://github.com/openvireo/openvireo-sync-server/edit/develop/CHANGELOG.md
 sidebar:
   order: 30

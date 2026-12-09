@@ -1,7 +1,14 @@
 ---
 title: Core changelog
 slug: changelog/core
-description: What changed in each OpenVireo core release.
+description: "Every release of openvireo-core: the Rust vault engine, the ov CLI and its Swift, Kotlin, Java, Python and C++ bindings, with new APIs and fixes."
+head:
+  - tag: title
+    content: "OpenVireo Core Changelog: Rust Core and Bindings"
+  - tag: meta
+    attrs:
+      property: og:title
+      content: "OpenVireo Core Changelog: Rust Core and Bindings"
 editUrl: https://github.com/openvireo/openvireo-core/edit/develop/CHANGELOG.md
 sidebar:
   order: 10

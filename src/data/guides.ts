@@ -1,5 +1,6 @@
 /** Task guides, shown on the home page (first six) and /guides/. Each links to a synced docs page. */
 export const guides = [
+	{ tag: 'Tutorial', title: 'Build ov-creds in Rust', summary: 'Build a command-line tool that keeps git, Docker and SSH credentials in a vault, one part at a time.', href: '/tutorials/ov-creds/' },
 	{ tag: 'CI/CD', title: 'Load secrets into GitHub Actions', summary: 'Use a service account and the GitHub Action to load and mask secrets in a workflow.', href: '/cli/github-action/' },
 	{ tag: 'Kubernetes', title: 'Serve secrets with ov connect', summary: 'Run a REST server for one service account inside your cluster, with ready manifests.', href: '/cli/connect/' },
 	{ tag: 'Self-hosting', title: 'Run your own sync server', summary: 'Install, configure and pair devices with a sync server you operate.', href: '/self-hosting/install/' },

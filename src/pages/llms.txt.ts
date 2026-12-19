@@ -2,13 +2,14 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
 // https://llmstxt.org: an index of the docs as Markdown, by section.
-const order = ['sdk', 'cli', 'api', 'self-hosting', 'bindings'];
+const order = ['sdk', 'cli', 'api', 'self-hosting', 'bindings', 'tutorials'];
 const titles: Record<string, string> = {
 	sdk: 'TypeScript SDK',
 	cli: 'ov CLI, ov connect and the GitHub Action',
 	api: 'Sync server HTTP API',
 	'self-hosting': 'Self-hosting the sync server',
 	bindings: 'Rust core bindings (Python, Kotlin/Java, Swift, C++)',
+	tutorials: 'Tutorials',
 };
 
 // Within a section: top-level pages, then guides/, then reference/ (the sidebar's order)

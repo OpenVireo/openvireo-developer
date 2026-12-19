@@ -17,7 +17,8 @@ here. Edit the docs there, not here.
 | `/bindings/` | [`openvireo-core/docs/bindings`](https://github.com/openvireo/openvireo-core/tree/develop/docs/bindings) |
 | `/protocol/` | `PROTOCOL.md` and `vectors/` of the private [`OpenVireo/protocol`](https://github.com/OpenVireo/protocol) repo, by `npm run sync:protocol` |
 
-Written here: the home page (`src/pages/index.astro`), `/guides/` (`src/content/docs/guides/`, cards from
+Written here: the home page (`src/pages/index.astro`), `/tutorials/` (`src/content/docs/tutorials/`; the code is in
+[`ov-creds`](https://github.com/openvireo/ov-creds), one tag per part), `/guides/` (`src/content/docs/guides/`, cards from
 `src/data/guides.ts`) and the theme (`src/styles/theme.css`, `src/components/`).
 
 ### Code in several languages

@@ -69,6 +69,14 @@ export default defineConfig({
 					],
 				},
 				{
+					// Written here; the code is in openvireo/ov-creds, with a tag for each part
+					label: 'Tutorials',
+					items: [
+						{ label: 'All tutorials', link: '/tutorials/' },
+						{ label: 'Build ov-creds', items: [{ autogenerate: { directory: 'tutorials/ov-creds' } }] },
+					],
+				},
+				{
 					label: 'SDK',
 					items: [
 						{ label: 'Overview', link: '/sdk/' },

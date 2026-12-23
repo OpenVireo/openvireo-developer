@@ -336,8 +336,7 @@ no longer recognises the program, which is the keychain doing its job. Choose **
 
 ## What's next
 
-We can sign in, but we haven't opened a vault yet. In Part 2 we'll write `git-credential-openvireo`, store a token in a
+We can sign in, but we haven't opened a vault yet. In Part 2 we'll write a git credential helper, store a token in a
 vault and have `git push` pick it up by itself.
 
-Part 2 isn't out yet. Until then, the [vaults and sharing guide](/sdk/guides/vaults-and-sharing/) shows how to open a
-vault and read an entry, with a Rust tab, and you have an `Account` to try it on. The [Rust API reference](/reference/rust/) covers everything else.
+Next: [Part 2, a git credential helper](/tutorials/ov-creds/part-2-git-credential-helper/).

@@ -41,7 +41,7 @@ credentials, and `ov-creds` will be that program.
 | --- | --- | --- |
 | 0 | What we're building | You're reading it |
 | 1 | [Signing in from Rust](/tutorials/ov-creds/part-1-signing-in/) | Sign in from a terminal, and stay signed in |
-| 2 | A git credential helper | `git push` without a prompt |
+| 2 | [A git credential helper](/tutorials/ov-creds/part-2-git-credential-helper/) | `git push` with a token from your vault |
 | 3 | Finding the right credential | Use several accounts, and have each repo get the right token |
 | 4 | Staying unlocked, and locking again | Fast helpers that lock themselves after a while |
 | 5 | A Docker credential helper | `docker login` with nothing in `config.json` |
@@ -49,7 +49,7 @@ credentials, and `ov-creds` will be that program.
 | 7 | An SSH agent backed by the vault | No private keys on disk |
 | 8 | Shipping it | Install it with one line |
 
-Part 1 is ready. The others will be linked here as they're published, and their details may change on the way.
+Parts 1 and 2 are ready. The others will be linked here as they're published, and their details may change on the way.
 
 ## How it fits together
 
